@@ -1,4 +1,4 @@
-"""Smoke tests for the standalone v3.0 export. Run from the repository root."""
+"""Smoke tests for the standalone v3.1.0 export. Run from the repository root."""
 
 import os
 from pathlib import Path
@@ -8,8 +8,8 @@ from playwright.sync_api import expect, sync_playwright
 
 def check_controls(page, width, height):
     page.set_viewport_size({"width": width, "height": height})
-    page.goto(Path("dist/index.html").resolve().as_uri())
-    expect(page.locator("h1")).to_contain_text("Больница призраков v3.0")
+    page.goto(Path("dist/index.html").resolve().as_uri()+'?lang=ru')
+    expect(page.locator("h1")).to_contain_text("Больница призраков v3.1.0")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.locator("#sound").tap()
     expect(page.locator("#sound")).to_contain_text("🔇")

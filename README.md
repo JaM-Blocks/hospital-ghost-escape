@@ -1,4 +1,4 @@
-# Больница призраков (Hospital Ghost Escape)
+# Больница призраков (Hospital Ghost Escape) v3.1.0
 
 A first-person browser horror game made by Johnnie and Millie, featuring five hospital floors, hiding crates, ghost encounters and a prison-escape challenge.
 
@@ -40,3 +40,14 @@ Netlify publishes `dist/` from the `main` branch of [JaM-Blocks/hospital-ghost-e
 ## Source provenance
 
 The original export identifies ChatGPT Site version 9 (source commit `541af2d37216622d682efb7c90aa093e3c77d014`). The initial GitHub release preserves the exported `dist/index.html` byte for byte.
+
+## Language and narration
+
+Tap EN or RU to open the language picker. You can switch during play.
+Read aloud uses the browser's speech engine after a gesture and starts off.
+The game remembers both settings locally. Use `?lang=en&read=1` or
+`?lang=ru&read=0` to override them on launch.
+
+Run `python3 -m http.server 8000 --directory dist` from the repository root.
+At http://localhost:8000, start a round, change language, and check that
+the current round continues. Check the prompts with Read aloud on and off.
